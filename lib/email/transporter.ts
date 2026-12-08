@@ -1,3 +1,5 @@
+
+import "server-only";
 import nodemailer from "nodemailer";
 
 export function getEmailTransporter() {
@@ -21,7 +23,7 @@ export function getEmailTransporter() {
   return {
     transporter,
     sender: {
-      name: process.env.GMAIL_FROM_NAME || "Wedding RSVP",
+      name: "Wedding RSVP",
       email: gmailUser,
     },
   };
