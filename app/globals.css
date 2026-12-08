@@ -1,26 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ivory: #FAF1E2;
+  --color-champagne: #EBD8BC;
+  --color-marigold: #D9AD73;
+  --color-antique: #BD8055;
+  --color-terracotta: #8E4938;
+  --color-ink: #8E4938;          /* was #2f2a24 */
+  --font-body: "Georgia", serif;
+  --color-cream: #F5E8D4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* optional helpers */
+.text-terracotta { color: #8E4938; }
+.bg-ivory { background-color: #FAF1E2; }
+.bg-champagne { background-color: #EBD8BC; }
+.border-antique { border-color: #BD8055; }
+
+.tangerine-regular {
+  font-family: "Tangerine", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.tangerine-bold {
+  font-family: "Tangerine", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.montserrat-regular {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.montserrat-bold {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700; 
+  font-style: normal;
+}
+
+/* Invitation hero mobile stage */
+.invitation-stage {
+  max-width: 100vw;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-body text-ink antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wax-seal {
+    background: transparent;
+    box-shadow: none;
+    /* we already add a realistic drop-shadow in the component */
+  }
+
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Admin dashboard horizontal table scrollbar */
+.admin-table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c9a68c #f8eee4;
+}
+
+.admin-table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.admin-table-scroll::-webkit-scrollbar-track {
+  background: #f8eee4;
+  border-radius: 10px;
+}
+
+.admin-table-scroll::-webkit-scrollbar-thumb {
+  background: #c9a68c;
+  border-radius: 10px;
+}
+
+.admin-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a87956;
 }
